@@ -50,6 +50,7 @@ project "BaldLionEngine"
 
 	files
 	{
+		"%{prj.name}/**.natvis",
 		"%{prj.name}/src/**.h",
 		"%{prj.name}/src/**.cpp",
 		

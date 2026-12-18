@@ -29,13 +29,25 @@
       <ArrayItems>
         <Size>*(unsigned int *)&amp;m_size</Size>
         <ValuePointer>m_elements</ValuePointer>
-      </ArrayItems>
+      </ArrayItems> 
     </Expand>
   </Type>
   <Type Name="BaldLion::StringId">
-    <DisplayString>{{value = {value}}</DisplayString>
+    <DisplayString>{value} ({value,x})</DisplayString>
     <Expand>
-      <Item Name="String">BaldLion::StringIdToStrC(value)</Item>
+      <Item Name="StringIdValue">value</Item>
+      <CustomListItems MaxItemsPerView="1">
+        <Variable Name="pNode" InitialValue="BaldLion::s_stringIdTable._List._Mypair._Myval2._Myhead-&gt;_Next" />
+        <Variable Name="pHead" InitialValue="BaldLion::s_stringIdTable._List._Mypair._Myval2._Myhead" />
+        <Loop>
+          <Break Condition="pNode == pHead" />
+          <If Condition="pNode-&gt;_Myval.first.value == value">
+            <Item Name="String">pNode-&gt;_Myval.second,s8</Item>
+            <Break />
+          </If>
+          <Exec>pNode = pNode-&gt;_Next</Exec>
+        </Loop>
+      </CustomListItems>    
     </Expand>
   </Type>
 </AutoVisualizer>

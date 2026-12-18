@@ -5,8 +5,7 @@
 
 #define YAML_KEY_STRINGID_MAP		"StringIdMap"
 #define YAML_KEY_STRINGID_MAP_VALUE	"StringIdMapValue"
-
-#define STRINGID_METADATA_PATH "assets/gameAssets/stringIds.meta"
+#define STRINGID_METADATA_PATH		"assets/gameAssets/stringIds.meta"
 
 namespace BaldLion {
 

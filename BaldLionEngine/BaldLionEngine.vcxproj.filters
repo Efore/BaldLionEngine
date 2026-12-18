@@ -271,6 +271,18 @@
     <Filter Include="vendor\glm\glm\gtx">
       <UniqueIdentifier>{B3A6A76B-9F8A-68C1-08EB-6214F4ED5243}</UniqueIdentifier>
     </Filter>
+    <Filter Include="vendor\glm\util">
+      <UniqueIdentifier>{2F44F402-9BCF-61C7-A4E0-E4BB10EBBDC7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vendor\imgui">
+      <UniqueIdentifier>{5D3BD0F0-499E-5F95-F223-984BDE652B18}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vendor\imgui\misc">
+      <UniqueIdentifier>{58F0AC6F-C406-AB05-0D7E-362779D37B8D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vendor\imgui\misc\debuggers">
+      <UniqueIdentifier>{BFEB35BD-2BF9-63A3-B4DF-5F8E20EC2F5A}</UniqueIdentifier>
+    </Filter>
     <Filter Include="vendor\optick">
       <UniqueIdentifier>{CCD11319-3892-8F4F-01CD-D8CC6D4CD42B}</UniqueIdentifier>
     </Filter>
@@ -282,6 +294,15 @@
     </Filter>
     <Filter Include="vendor\stb_image">
       <UniqueIdentifier>{0DA0BA59-F998-D9AB-22CB-BE300E23B9B7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vendor\yaml">
+      <UniqueIdentifier>{354083C1-A1F5-FBB6-2AEA-F58D969EF2BA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vendor\yaml\src">
+      <UniqueIdentifier>{CC10FE54-389C-6B19-41AD-EE0DADB7C719}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vendor\yaml\src\contrib">
+      <UniqueIdentifier>{CC64083D-389C-50D4-41A6-B4F7AD5C77CD}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -3194,5 +3215,17 @@
     <ClCompile Include="vendor\stb_image\std_image.cpp">
       <Filter>vendor\stb_image</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="BaldLionContainers.natvis" />
+    <Natvis Include="vendor\glm\util\glm.natvis">
+      <Filter>vendor\glm\util</Filter>
+    </Natvis>
+    <Natvis Include="vendor\imgui\misc\debuggers\imgui.natvis">
+      <Filter>vendor\imgui\misc\debuggers</Filter>
+    </Natvis>
+    <Natvis Include="vendor\yaml\src\contrib\yaml-cpp.natvis">
+      <Filter>vendor\yaml\src\contrib</Filter>
+    </Natvis>
   </ItemGroup>
 </Project>

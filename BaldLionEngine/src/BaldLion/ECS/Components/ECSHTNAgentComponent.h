@@ -12,7 +12,7 @@ namespace BaldLion
 		public:
 
 			ECSHTNAgentComponent(StringId worldStateBlackboardID, StringId initialDomainID) :
-				ECSComponent(ECSComponentType::HTNAgent)
+				ECSComponent(ECSComponentType::HTNAgent), initialDomainID(initialDomainID), worldStateBlackboardID(worldStateBlackboardID)
 			{
 				htnAgentIdx = AI::HTN::HTNManager::RequestAgent(worldStateBlackboardID, initialDomainID);
 			}
