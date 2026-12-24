@@ -50,7 +50,7 @@ namespace BaldLion::AI::HTN
 				}
 			}
 
-			//If a nav agent was found
+			//If an entity was found
 			if (entityID >= 0)
 			{
 				//If found, we get the component look up of that entity and get the animation component from there
@@ -65,6 +65,7 @@ namespace BaldLion::AI::HTN
 					{
 						//We apply the chosen one shot animation id
 						animationComponent->currentOneShotAnimationID = (ui32)operatorData[0];
+						animationComponent->currentAnimationTime = 0.0f;
 
 						//Store both htnagent idx and entityID		
 						HTNAgentsIdxInOperator.EmplaceBack(htnAgentIdx);

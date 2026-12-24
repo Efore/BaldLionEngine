@@ -6,6 +6,7 @@
 
 #include "BaldLion/Utils/MathUtils.h"
 #include "BaldLion/AI/Navigation/NavigationManager.h"
+#include "BaldLion/SceneManagement/SceneManager.h"
 
 namespace BaldLion 
 {
@@ -22,6 +23,11 @@ namespace BaldLion
 		void ECSNavigationSystem::OnUpdate(float deltaTime)
 		{
 			BL_PROFILE_FUNCTION();
+			if (SceneManagement::SceneManager::s_isEditorMode)
+			{
+				return;
+			}
+
 			NavigationManager::Update(deltaTime);
 			ECSSystem::OnUpdate(deltaTime);
 		}

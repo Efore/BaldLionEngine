@@ -248,7 +248,8 @@ namespace BaldLion::AI::Navigation
 
 			const glm::vec3 agentTargetPos = *(glm::vec3*)(agent->targetPos);
 			const glm::vec3 agentCurrentPos = *(glm::vec3*)(agent->npos);
-			if (glm::epsilonEqual(agent->desiredSpeed, 0.0f, glm::epsilon<float>()) && MathUtils::AlmostEqual(agentTargetPos, agentCurrentPos))
+			const glm::vec3 agentCurrentVelocity = *(glm::vec3*)(agent->vel);
+			if (MathUtils::AlmostEqual(agentCurrentVelocity, MathUtils::Vector3Zero) && MathUtils::AlmostEqual(agentTargetPos, agentCurrentPos, 0.01f))
 			{
 				EventEntry moveToFinishedEvent;
 

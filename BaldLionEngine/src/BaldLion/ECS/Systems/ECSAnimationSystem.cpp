@@ -28,7 +28,7 @@ namespace BaldLion {
 			 
 			animationComponent->currentAnimationTime = animationComponent->currentOneShotAnimationID == 0
 				? glm::mod(animationComponent->currentAnimationTime + (float)animationComponent->timer.GetDeltaTime(), currentAnimation->AnimationTimeLength)
-				: glm::max(animationComponent->currentAnimationTime + (float)animationComponent->timer.GetDeltaTime(), currentAnimation->AnimationTimeLength);
+				: glm::min(animationComponent->currentAnimationTime + (float)animationComponent->timer.GetDeltaTime(), currentAnimation->AnimationTimeLength);
 
 			
 

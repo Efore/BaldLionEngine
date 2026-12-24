@@ -144,19 +144,31 @@ namespace BaldLion
 				ImGui::Separator();
 			}	
 			
-			if (ImGui::Button("Bake NavMesh"))
+			if (!NavMeshBuilder::NavMeshIsBaking())
 			{
-				if (!NavMeshBuilder::GeomMeshAdded())
+				if (ImGui::Button("Bake NavMesh"))
 				{
-					NavMeshBuilder::BuildGeomFromScene();
-				}
+					if (!NavMeshBuilder::GeomMeshAdded())
+					{
+						NavMeshBuilder::BuildGeomFromScene();
+					}
 
-				if (NavMeshBuilder::GeomMeshAdded())
-				{
-					NavMeshBuilder::BuildNavMesh();
-					NavigationManager::InitCrowd();
+					if (NavMeshBuilder::GeomMeshAdded())
+					{
+						NavMeshBuilder::BuildNavMesh();
+						NavigationManager::InitCrowd();
+					}
 				}
-			}			
+			}
+			else
+			{
+
+				ImGui::PushItemFlag(ImGuiItemFlags_Disabled, true);
+				ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
+				ImGui::Button("Baking NavMesh...");
+				ImGui::PopItemFlag();
+				ImGui::PopStyleVar();
+			}
 
 			if (NavMeshBuilder::NavMeshIsValid() && !NavMeshBuilder::NavMeshIsBaking())
 			{

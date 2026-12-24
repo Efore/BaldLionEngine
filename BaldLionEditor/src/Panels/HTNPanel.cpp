@@ -372,8 +372,25 @@ namespace BaldLion::Editor
 				}
 				else
 				{
-					ImGui::LabelText("", "Animation to play: ");
-					task.taskOperatorData[0] = 0;
+					if (task.taskOperatorData[0].GetValue().String != 0)
+					{
+						ResourceManagement::Resource* assignedAnimationData = nullptr;
+						if (ResourceManagement::ResourceManager::GetResourceMap().TryGet(task.taskOperatorData[0].GetValue().String, assignedAnimationData))
+						{
+							const char* animationName = BL_STRINGID_TO_STR_C(assignedAnimationData->GetResourceName());
+							ImGui::LabelText(animationName, "Animation to play: ");
+						}
+						else
+						{
+							ImGui::LabelText("", "Animation to play: ");
+							task.taskOperatorData[0] = 0;
+						}
+					}
+					else
+					{
+						ImGui::LabelText("", "Animation to play: ");
+						task.taskOperatorData[0] = 0;
+					}
 				}
 			
 			}
@@ -384,6 +401,41 @@ namespace BaldLion::Editor
 				break;
 
 			}
+			ImGui::Separator();
+			ImGui::Text("Effects");
+
+			BL_DYNAMICARRAY_FOREACH(task.effects)
+			{
+				HTNWorldStateEffect& effect = task.effects[i];
+				ImGui::PushID(imguiID++);
+				EditorUtils::DrawVariant(BL_STRINGID_TO_STR_C(effect.blackboardKey), effect.blackboardValue, true);
+				ImGui::SameLine();
+
+				if (ImGui::Button("-"))
+				{
+					task.effects.RemoveAt(i);
+					ImGui::PopID();
+					break;
+				}
+				ImGui::PopID();
+			}
+
+			static char blackboardKey[64];
+			static Variant blackboardValue;
+			ImGui::InputText("Blackboard Key", blackboardKey, IM_ARRAYSIZE(blackboardKey));
+			EditorUtils::DrawVariant("", blackboardValue, false);
+			ImGui::SameLine();
+			ImGui::PushID(imguiID++);
+			if (strlen(blackboardKey) > 0 && ImGui::Button("+"))
+			{
+				HTNWorldStateEffect* newEffect = task.effects.EmplaceBack();
+				newEffect->blackboardKey = BL_STRING_TO_STRINGID(blackboardKey);
+				newEffect->blackboardValue = blackboardValue;
+
+				memset(blackboardKey, 0, IM_ARRAYSIZE(blackboardKey));
+				memset(&blackboardValue, 0, sizeof(blackboardValue));
+			}
+			ImGui::PopID();
 		}
 		else
 		{
@@ -414,43 +466,7 @@ namespace BaldLion::Editor
 				newMethod->subtasksIndices = DynamicArray<ui32>(AllocationType::FreeList_Main, 8);
 			}
 			ImGui::PopID();
-		}
-
-		ImGui::Separator();
-		ImGui::Text("Effects");
-
-		BL_DYNAMICARRAY_FOREACH(task.effects)
-		{
-			HTNWorldStateEffect& effect = task.effects[i];
-			ImGui::PushID(imguiID++);
-			EditorUtils::DrawVariant(BL_STRINGID_TO_STR_C(effect.blackboardKey), effect.blackboardValue, true);
-			ImGui::SameLine();
-
-			if (ImGui::Button("-"))
-			{
-				task.effects.RemoveAt(i);
-				ImGui::PopID();
-				break;
-			}
-			ImGui::PopID();
-		}
-
-		static char blackboardKey[64];		
-		static Variant blackboardValue;
-		ImGui::InputText("Blackboard Key", blackboardKey, IM_ARRAYSIZE(blackboardKey));
-		EditorUtils::DrawVariant("", blackboardValue, false);
-		ImGui::SameLine();
-		ImGui::PushID(imguiID++);
-		if (strlen(blackboardKey) > 0 && ImGui::Button("+"))
-		{
-			HTNWorldStateEffect* newEffect = task.effects.EmplaceBack();
-			newEffect->blackboardKey = BL_STRING_TO_STRINGID(blackboardKey);
-			newEffect->blackboardValue = blackboardValue;
-			
-			memset(blackboardKey, 0, IM_ARRAYSIZE(blackboardKey));
-			memset(&blackboardValue, 0, sizeof(blackboardValue));
-		}
-		ImGui::PopID();
+		}		
 
 		ImGui::EndChild();
 	}

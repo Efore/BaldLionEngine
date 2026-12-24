@@ -32,6 +32,7 @@
 #define YAML_KEY_EFFECT_VARIANT						"EffectVariant"
 
 #define YAML_KEY_CONDITION_BLACKBOARD_KEY			"ConditionBlackboardKey"
+#define YAML_KEY_CONDITION_COMPARISON_TYPE			"ConditionComparisonType"
 #define YAML_KEY_CONDITION_VARIANT					"ConditionVariant"
 
 #define HTN_METADATA_PATH "assets/gameAssets/htnData.meta"
@@ -141,6 +142,7 @@ namespace BaldLion::AI::HTN
 				out << YAML::BeginMap;
 
 				out << YAML::Key << YAML_KEY_CONDITION_BLACKBOARD_KEY << YAML::Value << BL_STRINGID_TO_STRING(condition.blackboardKey);
+				out << YAML::Key << YAML_KEY_CONDITION_COMPARISON_TYPE << YAML::Value << (ui16)condition.comparisonType;
 				SceneManagement::SceneSerializer::SerializeVariant(out, YAML_KEY_CONDITION_VARIANT, condition.value);
 
 				out << YAML::EndMap;
@@ -214,6 +216,7 @@ namespace BaldLion::AI::HTN
 					{
 						HTNWorldStateCondition* newCondition = newMethod->conditions.EmplaceBack();
 						newCondition->blackboardKey = BL_STRING_TO_STRINGID(condition[YAML_KEY_CONDITION_BLACKBOARD_KEY].as<std::string>());
+						newCondition->comparisonType = (VariantComparisonType)(condition[YAML_KEY_CONDITION_COMPARISON_TYPE].as<ui16>());
 						SceneManagement::SceneSerializer::DeserializeVariant(condition, YAML_KEY_CONDITION_VARIANT, newCondition->value);
 					}
 				}
